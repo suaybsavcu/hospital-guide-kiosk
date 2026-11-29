@@ -1,0 +1,6 @@
+{
+  "name": "Hastane Rehberi",
+  "description": "Diyarbakır hastane girişi için çok dilli (Türkçe, Kurdî, العربية) dokunmatik kiosk hasta yönlendirme ve ön kayıt uygulaması.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+    --font-arabic: "Noto Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html[lang="ar"] {
+    font-family: var(--font-arabic);
+  }
+
+  body {
+    @apply bg-[#F4F8FC] text-[#0F172A] antialiased transition-colors duration-150;
+  }
+
+  html.dark body {
+    @apply bg-[#091322] text-[#F8FAFC];
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #kiosk-printable-ticket,
+  #kiosk-printable-ticket * {
+    visibility: visible !important;
+  }
+
+  #kiosk-printable-ticket {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: 600px !important;
+    min-height: 600px !important;
+    margin: 0 auto !important;
+    padding: 24px !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 3px solid #000000 !important;
+    box-shadow: none !important;
+  }
+}
