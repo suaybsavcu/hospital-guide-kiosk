@@ -203,7 +203,8 @@ app.use('/api', (err: { status?: number }, _req: Request, res: Response, next: N
 });
 
 async function startServer() {
-  if (process.env.NODE_ENV !== 'production') {
+  // `npm run dev` passes --dev; `npm start` serves the build without needing NODE_ENV.
+  if (process.argv.includes('--dev')) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
@@ -212,12 +213,14 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    if (fs.existsSync(distDir)) {
-      app.use(express.static(distDir));
-      app.get('/{*splat}', (_req: Request, res: Response) => {
-        res.sendFile(path.join(distDir, 'index.html'));
-      });
+    if (!fs.existsSync(distDir)) {
+      console.error('dist/ not found. Run "npm run build" first.');
+      process.exit(1);
     }
+    app.use(express.static(distDir));
+    app.get('*', (_req: Request, res: Response) => {
+      res.sendFile(path.join(distDir, 'index.html'));
+    });
   }
 
   app.listen(PORT, '0.0.0.0', () => {
