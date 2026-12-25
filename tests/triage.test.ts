@@ -51,3 +51,9 @@ test('emergencies are detected in capitals, without accents and with Arabic vowe
     assert.ok(checkEmergencyLocal(text), text);
   }
 });
+
+test('keywords do not match in the middle of a word', async () => {
+  assert.equal(checkEmergencyLocal('dinmeyen diş ağrısı'), null);
+  const result = await evaluateComplaint('tansiyon hastasıyım', 'tr');
+  assert.deepEqual(result.clinics.map((c) => c.clinic.id), ['ACIL_SARI_DAHILIYE']);
+});

@@ -1,5 +1,5 @@
 import { POLYCLINICS, POLYCLINIC_MAP } from '../data/polyclinics.ts';
-import { foldText } from './textMatch.ts';
+import { containsTerm, foldText } from './textMatch.ts';
 import type {
   Language,
   LocalizedText,
@@ -176,7 +176,7 @@ export function checkEmergencyLocal(complaint: string): LocalizedText | null {
 
   for (const item of EMERGENCY_PATTERNS) {
     for (const pattern of item.patterns) {
-      if (normalized.includes(foldText(pattern))) {
+      if (containsTerm(normalized, pattern)) {
         return item.reason;
       }
     }
@@ -197,9 +197,8 @@ function matchPolyclinicsLocal(complaint: string): PolyclinicMatch[] {
     ];
 
     for (const kw of allKeywords) {
-      const k = foldText(kw);
-      if (normalized.includes(k)) {
-        score += k.includes(' ') ? 3 : 2;
+      if (containsTerm(normalized, kw)) {
+        score += kw.includes(' ') ? 3 : 2;
       }
     }
 
