@@ -9,6 +9,7 @@ import {
   Thermometer,
 } from 'lucide-react';
 import { TRANSLATIONS } from '../data/translations.ts';
+import { useMountedRef } from '../hooks/useMountedRef.ts';
 import {
   classifyTemperature,
   readPulseSensor,
@@ -44,6 +45,7 @@ export function StepVitals({
   const t = TRANSLATIONS[language];
   const [isMeasuringTemp, setIsMeasuringTemp] = useState(false);
   const [isMeasuringPulse, setIsMeasuringPulse] = useState(false);
+  const mounted = useMountedRef();
 
   const handleMeasureTemp = async (
     preset: 'auto' | 'normal' | 'elevated' | 'high' = 'auto'
@@ -52,6 +54,7 @@ export function StepVitals({
     setIsMeasuringTemp(true);
     try {
       const tempC = await readThermometerSensor(preset);
+      if (!mounted.current) return;
       const status = classifyTemperature(tempC);
       const nursePulseRequired =
         basePulseNeeded ||
@@ -74,6 +77,7 @@ export function StepVitals({
     setIsMeasuringPulse(true);
     try {
       const bpm = await readPulseSensor(preset);
+      if (!mounted.current) return;
       onUpdateVitals({ pulseBpm: bpm });
     } finally {
       setIsMeasuringPulse(false);
