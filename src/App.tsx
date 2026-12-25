@@ -72,6 +72,8 @@ export default function App() {
 
   const [secondsRemaining, setSecondsRemaining] = useState<number>(INACTIVITY_LIMIT_SECONDS);
   const lastActivityRef = useRef<number>(Date.now());
+  // Incremented on every reset so results requested by the previous patient can be discarded.
+  const sessionRef = useRef<number>(0);
 
   // Sync HTML lang, dir (RTL for Arabic), and dark mode class
   useEffect(() => {
@@ -86,6 +88,7 @@ export default function App() {
   }, [theme]);
 
   const resetAllData = useCallback(() => {
+    sessionRef.current += 1;
     setStep('welcome');
     setLanguage('tr');
     setComplaintText('');
@@ -147,8 +150,10 @@ export default function App() {
   const handleEvaluateComplaint = async () => {
     registerActivity();
     setIsEvaluating(true);
+    const session = sessionRef.current;
     try {
       const result = await evaluateComplaint(complaintText, language);
+      if (session !== sessionRef.current) return;
       setTriageResult(result);
 
       // Red-flag emergency or unclear complaint goes straight to result screen
@@ -158,7 +163,7 @@ export default function App() {
         setStep('identity');
       }
     } finally {
-      setIsEvaluating(false);
+      if (session === sessionRef.current) setIsEvaluating(false);
     }
   };
 
