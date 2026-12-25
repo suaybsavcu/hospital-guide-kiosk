@@ -36,7 +36,7 @@ Telefonu olmayan, dijital sistemlere alışkın olmayan veya dil engeli yaşayan
 
 ### Gereksinimler
 
-- Node.js `v20+` (veya `v22+`)
+- Node.js `v22.18+` veya `v24+` (`npm start`, `server.ts` dosyasını doğrudan Node ile çalıştırır)
 - npm
 
 ### Adımlar
@@ -63,10 +63,12 @@ Telefonu olmayan, dijital sistemlere alışkın olmayan veya dil engeli yaşayan
    npm start
    ```
 
-5. Tip denetimi:
+5. Tip denetimi ve testler:
    ```bash
    npm run lint
+   npm test
    ```
+   Testler TC kimlik doğrulamasını, acil belirti algılamayı ve üç dildeki örnek şikâyetlerin yönlendirmesini kapsar.
 
 ---
 
