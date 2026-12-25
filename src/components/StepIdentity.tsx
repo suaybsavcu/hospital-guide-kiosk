@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
@@ -58,6 +58,8 @@ export function StepIdentity({
   const [isReadingChip, setIsReadingChip] = useState(false);
   const [isVerifyingManual, setIsVerifyingManual] = useState(false);
   const mounted = useMountedRef();
+  const currentTcRef = useRef(tcKimlik);
+  currentTcRef.current = tcKimlik;
 
   const handleDigit = (digit: string) => {
     onUserActivity();
@@ -95,7 +97,8 @@ export function StepIdentity({
     setIsVerifyingManual(true);
     try {
       const record = await fetchPatientFromHospitalSystem(tcKimlik, 'manual');
-      if (!mounted.current) return;
+      // The digits can be edited while the lookup runs; never pair a record with another ID.
+      if (!mounted.current || record.tcKimlik !== currentTcRef.current) return;
       onVerifiedPatient(record);
     } finally {
       setIsVerifyingManual(false);
