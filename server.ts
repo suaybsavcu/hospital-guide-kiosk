@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
-import type { Request, Response } from 'express';
+import type { NextFunction, Request, Response } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -187,6 +187,19 @@ ${ALLOWED_CLINIC_IDS.join(', ')}.
     console.error('AI triage failed:', err instanceof Error ? err.message : err);
     res.status(502).json({ error: 'AI triage service failed' });
   }
+});
+
+// Unknown API paths and malformed bodies answer in JSON instead of an HTML page.
+app.use('/api', (_req: Request, res: Response) => {
+  res.status(404).json({ error: 'Not found' });
+});
+
+app.use('/api', (err: { status?: number }, _req: Request, res: Response, next: NextFunction) => {
+  if (res.headersSent || !err.status || err.status >= 500) {
+    next(err);
+    return;
+  }
+  res.status(err.status).json({ error: 'Invalid request body' });
 });
 
 async function startServer() {
