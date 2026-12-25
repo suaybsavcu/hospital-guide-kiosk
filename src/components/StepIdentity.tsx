@@ -13,6 +13,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { TRANSLATIONS } from '../data/translations.ts';
+import { useMountedRef } from '../hooks/useMountedRef.ts';
 import {
   DEMO_CHIP_PROFILES,
   fetchPatientFromHospitalSystem,
@@ -56,6 +57,7 @@ export function StepIdentity({
   const validation = validateTcKimlik(tcKimlik);
   const [isReadingChip, setIsReadingChip] = useState(false);
   const [isVerifyingManual, setIsVerifyingManual] = useState(false);
+  const mounted = useMountedRef();
 
   const handleDigit = (digit: string) => {
     onUserActivity();
@@ -79,6 +81,7 @@ export function StepIdentity({
     setIsReadingChip(true);
     try {
       const record = await readChipIdCard(profileId);
+      if (!mounted.current) return;
       onChangeTc(record.tcKimlik);
       onVerifiedPatient(record);
     } finally {
@@ -92,6 +95,7 @@ export function StepIdentity({
     setIsVerifyingManual(true);
     try {
       const record = await fetchPatientFromHospitalSystem(tcKimlik, 'manual');
+      if (!mounted.current) return;
       onVerifiedPatient(record);
     } finally {
       setIsVerifyingManual(false);
