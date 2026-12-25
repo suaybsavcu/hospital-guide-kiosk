@@ -8,6 +8,9 @@ import type {
   TriageResult,
 } from '../types/kiosk.ts';
 
+/** A patient at the kiosk should not wait longer than this; they are sent to the desk instead. */
+const AI_TIMEOUT_MS = 12_000;
+
 const ALL_LANGUAGES: Language[] = ['tr', 'ku', 'ar'];
 
 /**
@@ -83,6 +86,7 @@ export async function evaluateComplaint(
   try {
     const response = await fetch('/api/triage', {
       method: 'POST',
+      signal: AbortSignal.timeout(AI_TIMEOUT_MS),
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ complaint: complaint.trim(), language }),
     });

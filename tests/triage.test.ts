@@ -80,3 +80,15 @@ test('common ways to describe chest pain and breathlessness are red flags', () =
     assert.ok(checkEmergencyLocal(text), text);
   }
 });
+
+test('sends unmatched text to the server and falls back to the desk when it fails', async (t) => {
+  let init: RequestInit | undefined;
+  t.mock.method(globalThis, 'fetch', async (_url: string, options: RequestInit) => {
+    init = options;
+    throw new DOMException('timed out', 'TimeoutError');
+  });
+  const result = await evaluateComplaint('  içimde bir tuhaflık  ', 'tr');
+  assert.equal(result.status, 'uncertain');
+  assert.ok(init?.signal instanceof AbortSignal, 'request must have a timeout');
+  assert.deepEqual(JSON.parse(String(init?.body)), { complaint: 'içimde bir tuhaflık', language: 'tr' });
+});
