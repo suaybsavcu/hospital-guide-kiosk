@@ -5,6 +5,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
+import { checkEmergencyLocal } from './src/utils/emergency.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -22,47 +23,6 @@ const ALLOWED_CLINIC_IDS = [
 ] as const;
 
 type AllowedClinicId = (typeof ALLOWED_CLINIC_IDS)[number];
-
-const SERVER_EMERGENCY_KEYWORDS = [
-  'göğüs ağrısı',
-  'gogus agrisi',
-  'göğsüm sıkışıyor',
-  'kalp krizi',
-  'nefes alamıyorum',
-  'nefes alamıyor',
-  'boğuluyorum',
-  'bilinç kaybı',
-  'bayıldı',
-  'bayıldım',
-  'felç',
-  'inme',
-  'yüzüm kaydı',
-  'şiddetli kanama',
-  'kan kusuyorum',
-  'zehirlenme',
-  'zehirlendim',
-  'havale',
-  'nöbet geçiriyor',
-  'êşa sîngê',
-  'bêhnçikîn',
-  'bêhişbûn',
-  'xwînrijandina giran',
-  'jehrîbûn',
-  'ألم في الصدر',
-  'لا أستطيع التنفس',
-  'ضيق في التنفس',
-  'فقدان الوعي',
-  'إغماء',
-  'شلل',
-  'نزيف حاد',
-  'تسمم',
-  'تشنج',
-];
-
-function hasServerEmergencyKeyword(text: string): boolean {
-  const lower = text.toLowerCase();
-  return SERVER_EMERGENCY_KEYWORDS.some((kw) => lower.includes(kw));
-}
 
 const aiClient = process.env.GEMINI_API_KEY
   ? new GoogleGenAI({
@@ -97,7 +57,7 @@ app.post('/api/triage', async (req: Request, res: Response) => {
     return;
   }
 
-  if (hasServerEmergencyKeyword(complaint)) {
+  if (checkEmergencyLocal(complaint)) {
     res.json({ status: 'emergency', clinics: [], needsPulseCheck: true });
     return;
   }

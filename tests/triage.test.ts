@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { SAMPLE_COMPLAINTS } from '../src/data/polyclinics.ts';
 import type { Language } from '../src/types/kiosk.ts';
-import { checkEmergencyLocal, evaluateComplaint } from '../src/utils/triageEngine.ts';
+import { checkEmergencyLocal } from '../src/utils/emergency.ts';
+import { evaluateComplaint } from '../src/utils/triageEngine.ts';
 
 const LANGUAGES: Language[] = ['tr', 'ku', 'ar'];
 
