@@ -44,7 +44,7 @@ export const DEMO_CHIP_PROFILES: DemoChipProfile[] = [
   },
   {
     id: 'child',
-    tcKimlik: '23456789074',
+    tcKimlik: '23456789060',
     label: {
       tr: 'Örnek Çip Kart 2 · 5 Yaş Çocuk (Öncelikli)',
       ku: 'Karta Çîpê 2 · Zarokê 5 Salî (Pêşîn)',
