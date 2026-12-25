@@ -18,6 +18,7 @@ import type {
   TriageResult,
   VitalSigns,
 } from './types/kiosk.ts';
+import { formatDateTime } from './utils/dateTime.ts';
 import { maskTcKimlik } from './utils/tcKimlik.ts';
 import { evaluateComplaint } from './utils/triageEngine.ts';
 
@@ -41,19 +42,6 @@ function getInitialTheme(): ThemeMode {
 function generateQueueNumber(clinic: Polyclinic): string {
   const num = Math.floor(100 + Math.random() * 900);
   return `${clinic.queuePrefix}-${num}`;
-}
-
-function formatDateTime(language: Language): string {
-  const now = new Date();
-  const locale = language === 'ar' ? 'ar-SA' : 'tr-TR';
-  return new Intl.DateTimeFormat(locale, {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  }).format(now);
 }
 
 export default function App() {
