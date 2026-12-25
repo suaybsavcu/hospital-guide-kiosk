@@ -183,8 +183,9 @@ ${ALLOWED_CLINIC_IDS.join(', ')}.
 
     res.json({ status: 'uncertain', clinics: [], needsPulseCheck: false });
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'Upstream triage error';
-    res.status(502).json({ error: message });
+    // The raw message can name the model, quota or key; keep it in the server log only.
+    console.error('AI triage failed:', err instanceof Error ? err.message : err);
+    res.status(502).json({ error: 'AI triage service failed' });
   }
 });
 
