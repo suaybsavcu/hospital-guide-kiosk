@@ -25,7 +25,7 @@ interface StepVitalsProps {
   vitals: VitalSigns;
   patientRecord: HospitalPatientRecord;
   basePulseNeeded: boolean;
-  onUpdateVitals: (vitals: VitalSigns) => void;
+  onUpdateVitals: (changes: Partial<VitalSigns>) => void;
   onContinue: () => void;
   onBack: () => void;
   onUserActivity: () => void;
@@ -60,7 +60,6 @@ export function StepVitals({
         patientRecord.age <= 7;
 
       onUpdateVitals({
-        ...vitals,
         temperatureC: tempC,
         temperatureStatus: status,
         nursePulseRequired,
@@ -75,10 +74,7 @@ export function StepVitals({
     setIsMeasuringPulse(true);
     try {
       const bpm = await readPulseSensor(preset);
-      onUpdateVitals({
-        ...vitals,
-        pulseBpm: bpm,
-      });
+      onUpdateVitals({ pulseBpm: bpm });
     } finally {
       setIsMeasuringPulse(false);
     }

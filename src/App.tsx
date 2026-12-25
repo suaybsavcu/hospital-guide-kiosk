@@ -292,9 +292,10 @@ export default function App() {
             vitals={vitals}
             patientRecord={patientRecord}
             basePulseNeeded={Boolean(triageResult?.needsPulseCheck)}
-            onUpdateVitals={(updated) => {
+            onUpdateVitals={(changes) => {
               registerActivity();
-              setVitals(updated);
+              // Merge into the latest state: both sensors may be measuring at the same time.
+              setVitals((prev) => ({ ...prev, ...changes }));
             }}
             onContinue={() => {
               registerActivity();
