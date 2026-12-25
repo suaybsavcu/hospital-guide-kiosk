@@ -184,19 +184,25 @@ export function checkEmergencyLocal(complaint: string): LocalizedText | null {
   return null;
 }
 
-function matchPolyclinicsLocal(complaint: string): PolyclinicMatch[] {
+const ALL_LANGUAGES: Language[] = ['tr', 'ku', 'ar'];
+
+/**
+ * Keywords of the chosen language are tried first, because some words mean different things:
+ * "çok" is "very" in Turkish but "knee" in Kurmancî. The other languages are only a fallback
+ * for patients who type in a language other than the one on screen.
+ */
+function matchPolyclinicsLocal(complaint: string, language: Language): PolyclinicMatch[] {
+  const matches = scorePolyclinics(complaint, [language]);
+  return matches.length > 0 ? matches : scorePolyclinics(complaint, ALL_LANGUAGES);
+}
+
+function scorePolyclinics(complaint: string, languages: Language[]): PolyclinicMatch[] {
   const normalized = foldText(complaint);
   if (!normalized) return [];
 
   const scored = POLYCLINICS.map((clinic) => {
     let score = 0;
-    const allKeywords = [
-      ...clinic.keywords.tr,
-      ...clinic.keywords.ku,
-      ...clinic.keywords.ar,
-    ];
-
-    for (const kw of allKeywords) {
+    for (const kw of languages.flatMap((lang) => clinic.keywords[lang])) {
       if (containsTerm(normalized, kw)) {
         score += kw.includes(' ') ? 3 : 2;
       }
@@ -238,7 +244,7 @@ export async function evaluateComplaint(
   }
 
   // 2. Local multilingual keyword matching for ED zones & doctor rooms
-  const localMatches = matchPolyclinicsLocal(complaint);
+  const localMatches = matchPolyclinicsLocal(complaint, language);
   if (localMatches.length > 0) {
     const needsPulseCheck = localMatches.some((m) => m.clinic.requiresPulseCheck);
     return {

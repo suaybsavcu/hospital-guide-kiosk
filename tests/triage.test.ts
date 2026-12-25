@@ -57,3 +57,13 @@ test('keywords do not match in the middle of a word', async () => {
   const result = await evaluateComplaint('tansiyon hastasıyım', 'tr');
   assert.deepEqual(result.clinics.map((c) => c.clinic.id), ['ACIL_SARI_DAHILIYE']);
 });
+
+test('a word shared by two languages is read in the chosen one', async () => {
+  const turkish = await evaluateComplaint('çok halsizim', 'tr');
+  assert.deepEqual(turkish.clinics.map((c) => c.clinic.id), ['ACIL_YESIL_1']);
+  assert.equal(await firstClinic('çoka min diêşe', 'ku'), 'ACIL_SARI_TRAVMA');
+});
+
+test('falls back to the other languages when the chosen one has no match', async () => {
+  assert.equal(await firstClinic('kulağım ağrıyor', 'ar'), 'ACIL_KBB_GOZ');
+});
