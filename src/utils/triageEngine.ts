@@ -1,4 +1,5 @@
 import { POLYCLINICS, POLYCLINIC_MAP } from '../data/polyclinics.ts';
+import { foldText } from './textMatch.ts';
 import type {
   Language,
   LocalizedText,
@@ -168,17 +169,14 @@ const EMERGENCY_PATTERNS: EmergencyPattern[] = [
   },
 ];
 
-function normalizeText(input: string): string {
-  return input.toLowerCase().replace(/\s+/g, ' ').trim();
-}
 
 export function checkEmergencyLocal(complaint: string): LocalizedText | null {
-  const normalized = normalizeText(complaint);
+  const normalized = foldText(complaint);
   if (!normalized) return null;
 
   for (const item of EMERGENCY_PATTERNS) {
     for (const pattern of item.patterns) {
-      if (normalized.includes(pattern.toLowerCase())) {
+      if (normalized.includes(foldText(pattern))) {
         return item.reason;
       }
     }
@@ -187,7 +185,7 @@ export function checkEmergencyLocal(complaint: string): LocalizedText | null {
 }
 
 function matchPolyclinicsLocal(complaint: string): PolyclinicMatch[] {
-  const normalized = normalizeText(complaint);
+  const normalized = foldText(complaint);
   if (!normalized) return [];
 
   const scored = POLYCLINICS.map((clinic) => {
@@ -199,7 +197,7 @@ function matchPolyclinicsLocal(complaint: string): PolyclinicMatch[] {
     ];
 
     for (const kw of allKeywords) {
-      const k = kw.toLowerCase();
+      const k = foldText(kw);
       if (normalized.includes(k)) {
         score += k.includes(' ') ? 3 : 2;
       }

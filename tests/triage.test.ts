@@ -37,3 +37,17 @@ test('red flags win over clinic keywords in all three languages', async () => {
 test('blank text is not an emergency', () => {
   assert.equal(checkEmergencyLocal('   '), null);
 });
+
+test('emergencies are detected in capitals, without accents and with Arabic vowel marks', () => {
+  for (const text of [
+    'BABAM BAYILDI',
+    'GÖĞÜS AĞRISI VAR',
+    'NEFES ALAMIYORUM',
+    'babam bayildi',
+    'siddetli kanama',
+    'ÊŞA SÎNGÊ',
+    'أَلَم في الصَّدر',
+  ]) {
+    assert.ok(checkEmergencyLocal(text), text);
+  }
+});
