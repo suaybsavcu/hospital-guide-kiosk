@@ -68,3 +68,15 @@ test('a word shared by two languages is read in the chosen one', async () => {
 test('falls back to the other languages when the chosen one has no match', async () => {
   assert.equal(await firstClinic('kulağım ağrıyor', 'ar'), 'ACIL_KBB_GOZ');
 });
+
+test('common ways to describe chest pain and breathlessness are red flags', () => {
+  for (const text of [
+    'göğüs ağrım var',
+    'göğsümde ağrı var',
+    'göğsümde baskı hissediyorum',
+    'nefes almakta zorlanıyorum',
+    'nefes darlığım var',
+  ]) {
+    assert.ok(checkEmergencyLocal(text), text);
+  }
+});

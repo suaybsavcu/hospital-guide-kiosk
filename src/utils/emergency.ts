@@ -10,10 +10,11 @@ interface EmergencyPattern {
 const EMERGENCY_PATTERNS: EmergencyPattern[] = [
   {
     patterns: [
-      'göğüs ağrısı',
-      'gogus agrisi',
+      'göğüs ağrı',
       'göğsüm ağrıyor',
-      'gogsum agriyor',
+      'göğsümde ağrı',
+      'göğsümde baskı',
+      'göğsümde sıkışma',
       'göğsüm sıkışıyor',
       'kalp krizi',
       'kalbim sıkışıyor',
@@ -35,10 +36,9 @@ const EMERGENCY_PATTERNS: EmergencyPattern[] = [
     patterns: [
       'nefes alamıyorum',
       'nefes alamıyor',
+      'nefes almakta zorlan',
       'nefes darlığı',
-      'nefes darligi',
       'boğuluyorum',
-      'boguluyorum',
       'solunum durması',
       'bêhnçikîn',
       'bêhna min teng e',
@@ -57,7 +57,6 @@ const EMERGENCY_PATTERNS: EmergencyPattern[] = [
   {
     patterns: [
       'bilinç kaybı',
-      'bilinc kaybi',
       'bilinci kapalı',
       'bayıldı',
       'bayıldım',
@@ -80,7 +79,6 @@ const EMERGENCY_PATTERNS: EmergencyPattern[] = [
   {
     patterns: [
       'felç',
-      'felc',
       'inme',
       'yüzüm kaydı',
       'yüz kayması',
@@ -103,7 +101,6 @@ const EMERGENCY_PATTERNS: EmergencyPattern[] = [
   {
     patterns: [
       'şiddetli kanama',
-      'siddetli kanama',
       'kanama durmuyor',
       'çok kan kaybediyorum',
       'kan kusuyorum',
@@ -146,7 +143,6 @@ const EMERGENCY_PATTERNS: EmergencyPattern[] = [
     patterns: [
       'havale',
       'nöbet geçiriyor',
-      'nobet geciriyor',
       'sara nöbeti',
       'kasılma nöbeti',
       'epilepsi krizi',
